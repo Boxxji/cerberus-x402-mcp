@@ -3,17 +3,23 @@
   "name": "io.github.Boxxji/cerberus-x402-mcp",
   "title": "Cerberus x402 Security MCP Server",
   "description": "Pay-per-call Web3 & AI supply-chain security MCP server settled in Base & Arbitrum USDC via x402 EIP-3009 and PayAI.",
-  "version": "1.1.0",
+  "version": "1.3.0",
   "websiteUrl": "https://x402-cerberus-worker.boxxon.workers.dev/",
   "repository": {
     "url": "https://github.com/Boxxji/cerberus-x402-mcp",
     "source": "github"
   },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://x402-cerberus-worker.boxxon.workers.dev/mcp"
+    }
+  ],
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@boxxji/cerberus-x402-mcp",
-      "version": "1.1.0",
+      "version": "1.3.0",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
@@ -45,10 +51,12 @@
   "_meta": {
     "io.github.Boxxji/x402": {
       "protocolVersion": 1,
+      "supportedVersions": [1, 2],
       "scheme": "exact",
       "facilitator": "https://facilitator.payai.network",
       "endpoints": {
         "baseUrl": "https://x402-cerberus-worker.boxxon.workers.dev",
+        "mcp": "https://x402-cerberus-worker.boxxon.workers.dev/mcp",
         "health": "https://x402-cerberus-worker.boxxon.workers.dev/health",
         "x402Manifest": "https://x402-cerberus-worker.boxxon.workers.dev/.well-known/x402.json",
         "openApi": "https://x402-cerberus-worker.boxxon.workers.dev/openapi.json",
