@@ -541,8 +541,12 @@ describe("CLI Helpers, Quote Resolution, & Distribution Manifests", () => {
     ) as {
       name: string;
       version: string;
-      packages: Array<{ identifier: string; version: string }>;
-      _meta: { "io.github.Boxxji/x402": { endpoints: Record<string, string> } };
+      remotes: Array<{ type: string; url: string }>;
+      _meta: {
+        "io.modelcontextprotocol.registry/publisher-provided": {
+          x402: { endpoints: Record<string, string> };
+        };
+      };
     };
     const openAiAction = JSON.parse(
       readFileSync(new URL("../examples/openai-action.json", import.meta.url), "utf8"),
@@ -553,16 +557,12 @@ describe("CLI Helpers, Quote Resolution, & Distribution Manifests", () => {
 
     assert.equal(pkg.version, MCP_SERVER_VERSION);
     assert.equal(serverManifest.version, pkg.version);
-    assert.equal(serverManifest.packages[0]?.identifier, pkg.name);
-    assert.equal(serverManifest.packages[0]?.version, pkg.version);
-    assert.equal(
-      serverManifest._meta["io.github.Boxxji/x402"].endpoints.openApi,
-      `${DEFAULT_BASE_URL}/openapi.json`,
-    );
-    assert.equal(
-      serverManifest._meta["io.github.Boxxji/x402"].endpoints.llmsTxt,
-      `${DEFAULT_BASE_URL}/llms.txt`,
-    );
+    assert.equal(serverManifest.remotes[0]?.type, "streamable-http");
+    assert.equal(serverManifest.remotes[0]?.url, `${DEFAULT_BASE_URL}/mcp`);
+    const metaEndpoints =
+      serverManifest._meta["io.modelcontextprotocol.registry/publisher-provided"].x402.endpoints;
+    assert.equal(metaEndpoints.openApi, `${DEFAULT_BASE_URL}/openapi.json`);
+    assert.equal(metaEndpoints.llmsTxt, `${DEFAULT_BASE_URL}/llms.txt`);
     assert.equal(openAiAction.openapi_url, `${DEFAULT_BASE_URL}/openapi.json`);
     assert.equal(claudeConfig.mcpServers["cerberus-x402"].command, "npx");
     assert.deepEqual(claudeConfig.mcpServers["cerberus-x402"].args, ["-y", pkg.name]);
@@ -602,14 +602,20 @@ describe("Live Read-Only Smoke Test (x402-cerberus-worker.boxxon.workers.dev)", 
       assert.equal(liveVerification.checks.openApi.ok, true);
       assert.equal(liveVerification.checks.x402Manifest.ok, true);
 
-      assert.equal(discovery.manifest.x402Version, 1);
-      assert.equal(discovery.manifest.endpoints.length, 4);
+      assert.ok(
+        discovery.manifest.x402Version === 1 || discovery.manifest.x402Version === 2,
+        `Unexpected x402Version: ${String(discovery.manifest.x402Version)}`,
+      );
+      assert.equal(discovery.manifest.endpoints.length, 7);
 
       const endpointPaths = discovery.manifest.endpoints.map((e) => e.path).sort();
       assert.deepEqual(endpointPaths, [
         "/v1/cerberus/audit-solidity",
         "/v1/cerberus/scan-repo",
+        "/v1/onchain/defi-yields",
+        "/v1/onchain/price-feed",
         "/v1/onchain/token-risk",
+        "/v1/onchain/wallet-balances",
         "/v1/sbom/audit",
       ]);
 

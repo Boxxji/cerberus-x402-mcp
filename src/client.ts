@@ -690,13 +690,13 @@ export async function verifyLive(options: ClientBaseOptions = {}): Promise<Verif
           ep.accepts.length >= 2 &&
           ep.accepts.every((a) => isTrustedPayTo(a.payTo)),
       );
-    const ok = manifest.x402Version === 1 && allPinned;
+    const ok = (manifest.x402Version === 1 || manifest.x402Version === 2) && allPinned;
     manifestCheck = {
       ok,
       status: manifestRes.status,
       url: manifestUrl,
       detail: ok
-        ? `x402 v1 manifest (${endpoints.length} endpoints, Base & Arbitrum USDC, payTo pinned)`
+        ? `x402 v${manifest.x402Version} manifest (${endpoints.length} endpoints, Base & Arbitrum USDC, payTo pinned)`
         : `x402Version=${String(manifest.x402Version)}, endpoints=${endpoints.length}, payToPinned=${String(allPinned)}`,
     };
   } else {
