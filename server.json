@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Boxxji/cerberus-x402-mcp",
-  "title": "Cerberus x402 Security MCP Server",
-  "description": "Pay-per-call Web3 & AI security MCP server settled in Base & Arbitrum USDC via x402.",
-  "version": "1.3.0",
+  "title": "Cerberus x402 Security & On-Chain Data MCP Server",
+  "description": "Pay-per-call Web3 security & live multi-chain data MCP server ($0.002-$0.15 Base/Arb USDC).",
+  "version": "1.4.0",
   "websiteUrl": "https://x402-cerberus-worker.boxxon.workers.dev/",
   "repository": {
     "url": "https://github.com/Boxxji/cerberus-x402-mcp",
@@ -18,8 +18,9 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "x402": {
-        "protocolVersion": 1,
+        "protocolVersion": 2,
         "supportedVersions": [1, 2],
+        "mppDualStack": true,
         "scheme": "exact",
         "facilitator": "https://facilitator.payai.network",
         "endpoints": {
