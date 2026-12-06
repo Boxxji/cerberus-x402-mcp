@@ -3,7 +3,7 @@
   "name": "io.github.Boxxji/cerberus-x402-mcp",
   "title": "Cerberus x402 Security & On-Chain Data MCP Server",
   "description": "Pay-per-call Web3 security & live multi-chain data MCP server ($0.002-$0.15 Base/Arb USDC).",
-  "version": "1.4.0",
+  "version": "1.5.1",
   "websiteUrl": "https://x402-cerberus-worker.boxxon.workers.dev/",
   "repository": {
     "url": "https://github.com/Boxxji/cerberus-x402-mcp",
